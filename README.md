@@ -25,7 +25,7 @@ PocketBase now lives at [ganigeorgiev.com/pocketbase/pocketbase](https://ganigeo
 For a reproducible build, pin the plugin version:
 
 ```sh
-xpb build v0.42.3 --with github.com/mjadobson/pb-plugin-base@v0.2.0
+xpb build v0.42.3 --with github.com/mjadobson/pb-plugin-base@v0.3.0
 ```
 
 For a custom Go application, blank-import it alongside your other xpb plugins so its `init()` registers it:
