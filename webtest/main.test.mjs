@@ -175,14 +175,14 @@ function loadResolvedShablon(t) {
           "-m",
           "-f",
           "{{.Version}}|{{.Dir}}",
-          "github.com/pocketbase/pocketbase",
+          "ganigeorgiev.com/pocketbase/pocketbase",
         ],
         { cwd: repoDir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
       ).trim();
       const separator = moduleInfo.indexOf("|");
       const version = moduleInfo.slice(0, separator);
       const moduleDir = moduleInfo.slice(separator + 1);
-      assert.equal(version, "v0.40.4");
+      assert.equal(version, "v0.42.3");
       shablonResolution = {
         source: fs.readFileSync(
           path.join(moduleDir, "ui/public/libs/shablon/shablon.iife.js"),
@@ -818,10 +818,10 @@ test("resolved Shablon navigation cleans up production plugin mounts exactly onc
   destroy();
   await settle();
   assert.equal(cleanupA, 1);
-  assert.equal(cleanupB, 0);
+  assert.equal(cleanupB, 1);
 
-  // PocketBase v0.40.4's bundled Shablon router destroy only unregisters
-  // its hashchange listener; page removal owns the final mounted-node cleanup.
+  // Router destruction now cleans up the active route. Later DOM removal
+  // must not run the plugin's cleanup again.
   mountB.props.onunmount(containerB);
   assert.equal(cleanupB, 1);
 });

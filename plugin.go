@@ -15,9 +15,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/pocketbase/pocketbase/apis"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tools/hook"
+	"ganigeorgiev.com/pocketbase/pocketbase/apis"
+	"ganigeorgiev.com/pocketbase/pocketbase/core"
+	"ganigeorgiev.com/pocketbase/pocketbase/tools/hook"
 	"github.com/pocketbuilds/xpb"
 )
 
@@ -258,7 +258,7 @@ func pocketBaseBuildVersion() string {
 	}
 
 	for _, dependency := range buildInfo.Deps {
-		if dependency.Path != "github.com/pocketbase/pocketbase" {
+		if dependency.Path != "ganigeorgiev.com/pocketbase/pocketbase" {
 			continue
 		}
 		if dependency.Replace != nil {

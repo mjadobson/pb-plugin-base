@@ -10,18 +10,20 @@ The host deliberately does **not** define configuration persistence or generic e
 
 | Dependency | Compatible versions |
 | ---------- | ------------------- |
-| PocketBase | `v0.40.x`           |
-| xpb        | `v0.0.5`            |
+| PocketBase | `v0.42.x`           |
+| xpb        | `v0.1.0`            |
 | Go         | `1.27+`             |
 
 PocketBase's Superuser UI extension API is experimental. Compatibility follows PocketBase's minor release line and should be rechecked before moving to a newer minor version.
+
+PocketBase now lives at [ganigeorgiev.com/pocketbase/pocketbase](https://ganigeorgiev.com/pocketbase/pocketbase). Custom Go applications must use the `ganigeorgiev.com/pocketbase/*` imports alongside xpb `v0.1.0`.
 
 ## Install
 
 For a reproducible build, pin the plugin version:
 
 ```sh
-xpb build v0.40.4 --with github.com/mjadobson/pb-plugin-base@v0.2.0
+xpb build v0.42.3 --with github.com/mjadobson/pb-plugin-base@v0.2.0
 ```
 
 For a custom Go application, blank-import it alongside your other xpb plugins so its `init()` registers it:
@@ -222,6 +224,14 @@ Development mode uses `Cache-Control: no-store` so filesystem-backed extensions 
 
 ## Development
 
+Build a PocketBase binary with the local plugin:
+
+```sh
+make build-pocketbase-binary
+```
+
+The Makefile runs xpb `v0.1.0` to build PocketBase `v0.42.3`, using xpb's local module replacement support.
+
 Run the Go and browser regression suites before publishing:
 
 ```sh
@@ -239,7 +249,7 @@ govulncheck ./...
 
 CI runs this validation on every push and pull request. It installs `govulncheck` from `golang.org/x/vuln/cmd/govulncheck@latest` before running the final scan.
 
-The browser tests keep a fast VM harness for registration, failure-state, metadata, routing, accessibility semantics, and mount-lifecycle regressions. They also load the Shablon IIFE from the resolved PocketBase `v0.40.4` Go module to prove exact route decoding, reactive registry updates, navigation cleanup, and abort/late-cleanup behaviour against PocketBase's actual frontend dependency rather than a copied router implementation.
+The browser tests keep a fast VM harness for registration, failure-state, metadata, routing, accessibility semantics, and mount-lifecycle regressions. They also load the Shablon IIFE from the resolved PocketBase `v0.42.3` Go module to prove exact route decoding, reactive registry updates, navigation cleanup, and abort/late-cleanup behaviour against PocketBase's actual frontend dependency rather than a copied router implementation.
 
 ## License
 
