@@ -401,15 +401,12 @@ function pluginSidebar(selectedName) {
 function pluginMetadata(plugin) {
   const current = () => window.xpbPlugins.get(plugin.name) || plugin;
 
-  return t.div(
-    { className: "xpb-plugin-meta" },
-    () => {
-      const description = current().description;
-      return description
-        ? t.p({ className: "txt-hint" }, ...multilineText(description))
-        : null;
-    },
-  );
+  return t.div({ className: "xpb-plugin-meta" }, () => {
+    const description = current().description;
+    return description
+      ? t.p({ className: "txt-hint" }, ...multilineText(description))
+      : null;
+  });
 }
 
 // Plugin mount lifecycle.
@@ -617,7 +614,11 @@ function pluginPageState(requestedName) {
 
 function pluginRegistryFailure({ blocking = false } = {}) {
   return t.div(
-    { className: blocking ? "block" : "alert warning xpb-plugin-registry-warning" },
+    {
+      className: blocking
+        ? "block"
+        : "alert warning xpb-plugin-registry-warning",
+    },
     blocking ? t.h4(null, "Plugin registry failed to load") : null,
     t.p(
       { className: blocking ? "txt-hint" : "" },
@@ -666,7 +667,7 @@ function pagePlugins(route) {
             const state = pluginPageState(requestedName);
             return state.selected
               ? t.div(
-                  { className: "breadcrumb-item" },
+                  { className: "breadcrumb-item inline-flex gap-10" },
                   displayName(state.selected),
                   " ",
                   state.selected.version
