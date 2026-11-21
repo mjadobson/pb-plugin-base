@@ -2,6 +2,8 @@
 
 An [xpb](https://github.com/pocketbuilds/xpb) plugin that adds a **Plugins** tab to the PocketBase Superuser UI.
 
+![Plugins tab in the PocketBase Superuser UI](./docs/images/screenshot.png)
+
 Compiled xpb plugins are listed in a sidebar and the selected plugin is shown on the right. The host displays metadata supplied by each plugin and gives plugins an optional browser mount point for settings, status, or other controls.
 
 The host deliberately does **not** define configuration persistence or generic enable/disable behaviour. Those belong to each individual plugin.
